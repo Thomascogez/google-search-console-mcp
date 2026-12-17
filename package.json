@@ -1,0 +1,73 @@
+{
+  "name": "google-search-console-mcp",
+  "version": "0.0.0",
+  "description": "An MCP server for Google Search Console: search traffic, sitemaps, URL inspection and properties, over stdio.",
+  "keywords": [
+    "effect",
+    "google-search-console",
+    "mcp",
+    "seo"
+  ],
+  "homepage": "https://github.com/Thomascogez/google-search-console-mcp#readme",
+  "bugs": {
+    "url": "https://github.com/Thomascogez/google-search-console-mcp/issues"
+  },
+  "license": "Apache-2.0",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/Thomascogez/google-search-console-mcp.git"
+  },
+  "bin": {
+    "google-search-console-mcp": "./dist/bin.mjs"
+  },
+  "files": [
+    "dist"
+  ],
+  "type": "module",
+  "imports": {
+    "#/*": "./src/*.ts",
+    "#test/*": "./test/*.ts"
+  },
+  "publishConfig": {
+    "access": "public"
+  },
+  "scripts": {
+    "build": "vp pack",
+    "changeset": "changeset",
+    "release:version": "changeset version && vp fmt",
+    "stdio": "vpx scripts/cli.ts",
+    "inspector": "vp dlx -s @modelcontextprotocol/inspector@2.18.0 vpx scripts/cli.ts",
+    "google:setup": "vpx scripts/cli.ts setup",
+    "dev:cloudflare": "alchemy dev --config alchemy-cloudflare.run.ts",
+    "deploy:cloudflare": "alchemy deploy --config alchemy-cloudflare.run.ts",
+    "dev:aws": "alchemy dev --config alchemy-aws.run.ts",
+    "deploy:aws": "alchemy deploy --config alchemy-aws.run.ts"
+  },
+  "devDependencies": {
+    "@alchemy.run/aws": "2.0.0-beta.88",
+    "@alchemy.run/cloudflare": "2.0.0-beta.88",
+    "@alchemy.run/test": "2.0.0-beta.88",
+    "@changesets/changelog-github": "^2.0.1",
+    "@changesets/cli": "^3.2.0",
+    "@cloudflare/oxlint-config": "^0.2.0",
+    "@distilled.cloud/gcp": "1.0.0-rc.24",
+    "@effect/platform-node": "^4.2.1",
+    "@effect/vitest": "~4.2.1",
+    "@types/node": "^26.6.12",
+    "alchemy": "2.0.0-beta.88",
+    "effect": "^4.2.1",
+    "tsrs": "7.1.0-rc.1",
+    "vite": "catalog:",
+    "vite-plus": "catalog:"
+  },
+  "devEngines": {
+    "packageManager": {
+      "name": "pnpm",
+      "version": "12.26.0",
+      "onFail": "download"
+    }
+  },
+  "engines": {
+    "node": ">=22.19.0"
+  }
+}

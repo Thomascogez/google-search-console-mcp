@@ -1,0 +1,115 @@
+# Versions and publishes google-search-console-mcp with changesets, as https://changesets.dev/guide/automating
+# lays it out for npm trusted publishing: no npm token anywhere, and only the job that publishes can ask
+# GitHub for the OIDC token npm trusts.
+#
+# - Changesets on main: `version` opens or updates the pull request that versions the package.
+# - That pull request merged: `pack` checks, tests and packs the bin; `publish` publishes the tarball
+#   (with provenance), tags it and creates its GitHub release.
+#
+# Jobs with write access install without a cache, so a poisoned cache can't reach what they push or publish.
+name: Release
+
+on:
+  push:
+    branches: [main]
+
+permissions: {}
+
+# One release at a time: a push while one runs waits for it, never cancels it.
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  select-mode:
+    name: Select mode
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: read
+    outputs:
+      mode: ${{ steps.select-mode.outputs.mode }}
+      publish-plan-artifact-id: ${{ steps.select-mode.outputs.publish-plan-artifact-id }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - uses: voidzero-dev/setup-vp@12ac3887d08942687c0a9b09c59b320aacd7bf11 # v1.22.1
+
+      - id: select-mode
+        uses: changesets/action/select-mode@8e7ff653316c02f4d48119ea3c54515d9625d65a # v2.2.0
+
+  version:
+    name: Version
+    if: needs.select-mode.outputs.mode == 'version'
+    needs: select-mode
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: write # the version commit
+      pull-requests: write # its pull request
+    steps:
+      # Full history: the changelog links each change to the commit and pull request that added it.
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+
+      - uses: voidzero-dev/setup-vp@12ac3887d08942687c0a9b09c59b320aacd7bf11 # v1.22.1
+
+      - uses: changesets/action/version@8e7ff653316c02f4d48119ea3c54515d9625d65a # v2.2.0
+        with:
+          script: vp run release:version
+          commit-message: Release google-search-console-mcp
+          pr-title: Release google-search-console-mcp
+        env:
+          # For @changesets/changelog-github, which looks up each change's pull request and author.
+          GITHUB_TOKEN: ${{ github.token }}
+
+  pack:
+    name: Check, test and pack
+    if: needs.select-mode.outputs.mode == 'publish'
+    needs: select-mode
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    permissions:
+      contents: read
+    outputs:
+      pack-dir-artifact-id: ${{ steps.pack.outputs.pack-dir-artifact-id }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - uses: voidzero-dev/setup-vp@12ac3887d08942687c0a9b09c59b320aacd7bf11 # v1.22.1
+
+      # The release pull request gets no CI run (GitHub doesn't start workflows for pull requests
+      # a workflow opens): what gets published is checked here.
+      - run: vp check
+      - run: vp test
+      - run: vp pack
+
+      - id: pack
+        uses: changesets/action/pack@8e7ff653316c02f4d48119ea3c54515d9625d65a # v2.2.0
+        with:
+          publish-plan-artifact-id: ${{ needs.select-mode.outputs.publish-plan-artifact-id }}
+
+  publish:
+    name: Publish
+    needs: pack
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: write # the tag and the GitHub release
+      id-token: write # npm trusted publishing, and the provenance it signs
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - uses: voidzero-dev/setup-vp@12ac3887d08942687c0a9b09c59b320aacd7bf11 # v1.22.1
+
+      - uses: changesets/action/publish@8e7ff653316c02f4d48119ea3c54515d9625d65a # v2.2.0
+        with:
+          pack-dir-artifact-id: ${{ needs.pack.outputs.pack-dir-artifact-id }}
