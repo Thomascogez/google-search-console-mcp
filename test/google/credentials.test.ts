@@ -58,7 +58,7 @@ describe("GoogleSignIn", () => {
 
   it.effect("should fail with what to run when no sign-in is set", () =>
     Effect.gen(function* () {
-      expect(yield* failureOf({})).toContain("npx google-search-console-mcp setup");
+      expect(yield* failureOf({})).toContain("npx @thomas.ca/google-search-console-mcp setup");
     }),
   );
 

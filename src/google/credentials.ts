@@ -66,7 +66,7 @@ export const GoogleSignIn = Config.all({
   Config.flatMap(({ key, refreshToken }): Config.Config<SignIn> => {
     if (isSome(key) && isSome(refreshToken)) {
       return unclear(
-        `Both ${serviceAccountKeySetting} and ${refreshTokenSetting} are set: keep one. \`npx google-search-console-mcp setup\` saves one and clears the other.`,
+        `Both ${serviceAccountKeySetting} and ${refreshTokenSetting} are set: keep one. \`npx @thomas.ca/google-search-console-mcp setup\` saves one and clears the other.`,
       );
     }
     if (isSome(key)) {
@@ -85,12 +85,12 @@ export const GoogleSignIn = Config.all({
               refreshToken: refreshToken.value,
             })
           : unclear(
-              `${refreshTokenSetting} needs the OAuth client that issued it, in GOOGLE_CLIENT_ID and GOOGLE_CLIENT_SECRET: \`npx google-search-console-mcp setup --oauth\` saves all three.`,
+              `${refreshTokenSetting} needs the OAuth client that issued it, in GOOGLE_CLIENT_ID and GOOGLE_CLIENT_SECRET: \`npx @thomas.ca/google-search-console-mcp setup --oauth\` saves all three.`,
             ),
       );
     }
     return unclear(
-      "No Google sign-in: run `npx google-search-console-mcp setup path/to/key.json` for a service account, or `npx google-search-console-mcp setup --oauth` for your own Google login.",
+      "No Google sign-in: run `npx @thomas.ca/google-search-console-mcp setup path/to/key.json` for a service account, or `npx @thomas.ca/google-search-console-mcp setup --oauth` for your own Google login.",
     );
   }),
 );
