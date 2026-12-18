@@ -1,6 +1,6 @@
 {
   "name": "google-search-console-mcp",
-  "version": "0.0.0",
+  "version": "0.1.0",
   "description": "An MCP server for Google Search Console: search traffic, sitemaps, URL inspection and properties, over stdio.",
   "keywords": [
     "effect",
