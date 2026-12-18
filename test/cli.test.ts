@@ -115,7 +115,7 @@ describe("setup", () => {
     Effect.gen(function* () {
       const { ended } = yield* runCli(["setup"], {});
 
-      expect(failureMessage(ended)).toContain("npx google-search-console-mcp setup");
+      expect(failureMessage(ended)).toContain("npx @thomas.ca/google-search-console-mcp setup");
     }),
   );
 });

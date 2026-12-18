@@ -43,7 +43,7 @@ guide doesn't cover, search through the source code in `node_modules/effect/src`
 # Project structure
 
 An MCP server for Google Search Console, published on npm as
-`google-search-console-mcp`: it calls Google through distilled's SDK
+`.ca/google-search-console-mcp` (its command: `google-search-console-mcp`): it calls Google through distilled's SDK
 (`@distilled.cloud/gcp/searchconsole_v1`), over stdio from the package's bin,
 or for one owner from a Cloudflare Worker or an AWS Lambda deployed from a
 clone. Its tooling is toth's (`~/Developer/agent-inbox`).

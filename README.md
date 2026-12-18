@@ -29,7 +29,7 @@ which Google retired in December 2023.
 It needs Node.js 22.19 or later. Add it to your MCP client:
 
 ```sh
-claude mcp add search-console -- npx -y google-search-console-mcp
+claude mcp add search-console -- npx -y @thomas.ca/google-search-console-mcp
 ```
 
 ```json
@@ -37,7 +37,7 @@ claude mcp add search-console -- npx -y google-search-console-mcp
   "mcpServers": {
     "search-console": {
       "command": "npx",
-      "args": ["-y", "google-search-console-mcp"]
+      "args": ["-y", "@thomas.ca/google-search-console-mcp"]
     }
   }
 }
@@ -57,7 +57,7 @@ ways:
 
 1. Create a service account in the project (IAM & Admin > Service accounts),
    and download a JSON key for it (Keys > Add key > Create new key > JSON).
-2. Run `npx google-search-console-mcp setup path/to/key.json`. It saves the key
+2. Run `npx @thomas.ca/google-search-console-mcp setup path/to/key.json`. It saves the key
    as `GOOGLE_SERVICE_ACCOUNT_KEY` and prints the account's email.
 3. In [Search Console](https://search.google.com/search-console), add that
    email as a user of each property the server should reach (Settings > Users
@@ -70,7 +70,7 @@ ways:
    [Personal mode](https://console.cloud.google.com/auth/overview/personal),
    and download its JSON. Only your account can sign in with it, and its
    refresh token does not expire after 7 days.
-2. Run `npx google-search-console-mcp setup --oauth path/to/client.json` and
+2. Run `npx @thomas.ca/google-search-console-mcp setup --oauth path/to/client.json` and
    sign in with the link it prints. It saves the client and your refresh token.
 
 With a client of the External user type instead, Google expires refresh tokens
@@ -78,7 +78,7 @@ after 7 days while the app's publishing status is **Testing**: publish it, and
 sign in again.
 
 Setting up one sign-in clears the other: the server refuses to start with
-both. Run `npx google-search-console-mcp setup` at any time to see which one is
+both. Run `npx @thomas.ca/google-search-console-mcp setup` at any time to see which one is
 set and the properties it reaches.
 
 `setup` saves the sign-in in `~/.config/google-search-console-mcp/.env` (in
@@ -169,7 +169,7 @@ Once, before the first release:
    or in the package's settings on npmjs.com:
 
    ```sh
-   npm trust github google-search-console-mcp --repo Thomascogez/google-search-console-mcp --file release.yml --allow-publish
+   npm trust github @thomas.ca/google-search-console-mcp --repo Thomascogez/google-search-console-mcp --file release.yml --allow-publish
    ```
 
 5. In the package's settings on npmjs.com, require two-factor authentication

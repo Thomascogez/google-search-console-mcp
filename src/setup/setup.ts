@@ -77,7 +77,7 @@ const oauthClient = (path: string | undefined) =>
           Effect.mapError(
             (cause) =>
               new SetupFailed({
-                message: `No OAuth client: give the JSON of a Desktop app client (\`npx google-search-console-mcp setup --oauth path/to/client.json\`), or set GOOGLE_CLIENT_ID and GOOGLE_CLIENT_SECRET in ${settings.path}. ${cause.message}`,
+                message: `No OAuth client: give the JSON of a Desktop app client (\`npx @thomas.ca/google-search-console-mcp setup --oauth path/to/client.json\`), or set GOOGLE_CLIENT_ID and GOOGLE_CLIENT_SECRET in ${settings.path}. ${cause.message}`,
               }),
           ),
           Effect.provide(Settings),
